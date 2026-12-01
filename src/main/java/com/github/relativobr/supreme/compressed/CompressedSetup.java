@@ -288,7 +288,7 @@ public class CompressedSetup {
       entries.add(new Entry(item, Category.MACHINES, CompressedSetup::machineValues, (a, o) -> {
         VirtualGarden m = (VirtualGarden) o;
         return setupMachine(new CompressedVirtualGarden(a.itemGroup(), a.item(), RecipeType.COMPRESSOR, a.recipe(),
-            a.multiplier(), m.getEnergyConsumption()), a, m);
+            a.multiplier(), m.getBaseEnergyConsumption()), a, m);
       }));
     }
     for (SlimefunItemStack item : List.of(VirtualAquarium.VIRTUAL_AQUARIUM_MACHINE,
@@ -296,7 +296,7 @@ public class CompressedSetup {
       entries.add(new Entry(item, Category.MACHINES, CompressedSetup::machineValues, (a, o) -> {
         VirtualAquarium m = (VirtualAquarium) o;
         return setupMachine(new CompressedVirtualAquarium(a.itemGroup(), a.item(), RecipeType.COMPRESSOR,
-            a.recipe(), a.multiplier(), m.getEnergyConsumption()), a, m);
+            a.recipe(), a.multiplier(), m.getBaseEnergyConsumption()), a, m);
       }));
     }
     for (SlimefunItemStack item : List.of(MobCollector.MOB_COLLECTOR_MACHINE, MobCollector.MOB_COLLECTOR_MACHINE_II,
@@ -304,7 +304,7 @@ public class CompressedSetup {
       entries.add(new Entry(item, Category.MACHINES, CompressedSetup::machineValues, (a, o) -> {
         MobCollector m = (MobCollector) o;
         CompressedMobCollector compressed = new CompressedMobCollector(a.itemGroup(), a.item(),
-            RecipeType.COMPRESSOR, a.recipe(), a.multiplier(), m.getEnergyConsumption());
+            RecipeType.COMPRESSOR, a.recipe(), a.multiplier(), m.getBaseEnergyConsumption());
         compressed.setMobRange(m.getMobRange());
         return setupMachine(compressed, a, m);
       }));
@@ -314,7 +314,7 @@ public class CompressedSetup {
       entries.add(new Entry(item, Category.MACHINES, CompressedSetup::machineValues, (a, o) -> {
         MobTechCollector m = (MobTechCollector) o;
         CompressedMobTechCollector compressed = new CompressedMobTechCollector(a.itemGroup(), a.item(),
-            RecipeType.COMPRESSOR, a.recipe(), a.multiplier(), m.getEnergyConsumption());
+            RecipeType.COMPRESSOR, a.recipe(), a.multiplier(), m.getBaseEnergyConsumption());
         compressed.setMobRange(m.getMobRange());
         return setupMachine(compressed, a, m);
       }));
@@ -369,7 +369,7 @@ public class CompressedSetup {
   @Nonnull
   private static int[] machineValues(@Nonnull SlimefunItem original) {
     GenericMachine machine = (GenericMachine) original;
-    return new int[] {machine.getEnergyConsumption(), machine.getCapacity()};
+    return new int[] {machine.getBaseEnergyConsumption(), machine.getCapacity()};
   }
 
   /**
@@ -378,10 +378,12 @@ public class CompressedSetup {
   @Nonnull
   private static SlimefunItem setupMachine(@Nonnull GenericMachine compressed,
       @Nonnull Args a, @Nonnull GenericMachine original) {
+    // the speed (machine-speed.yml) is the one of the original machine
+    compressed.setSpeedId(original.getSpeedId());
     compressed.setTimeProcess(original.getTimeProcess());
     compressed.setProcessingSpeed(original.getSpeed());
     compressed.setCapacity(a.scale(original.getCapacity()));
-    compressed.setEnergyConsumption(a.scale(original.getEnergyConsumption()));
+    compressed.setEnergyConsumption(a.scale(original.getBaseEnergyConsumption()));
     return compressed;
   }
 }

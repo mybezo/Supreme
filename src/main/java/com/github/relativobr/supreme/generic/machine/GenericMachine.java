@@ -5,6 +5,7 @@ import static java.util.Objects.nonNull;
 import com.github.relativobr.supreme.Supreme;
 import com.github.relativobr.supreme.generic.recipe.AbstractItemRecipe;
 import com.github.relativobr.supreme.generic.recipe.InventoryRecipe;
+import com.github.relativobr.supreme.util.SpeedHook;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
@@ -51,6 +52,8 @@ public class GenericMachine extends AContainer implements NotHopperable, RecipeD
   private final Map<Block, Integer> attemptCount = new HashMap<>();
   public List<AbstractItemRecipe> machineRecipes = new ArrayList<>();
   private Integer timeProcess;
+  // id used for machine-speed.yml: the original machine for compressed machines
+  private String speedId;
   private String machineIdentifier = "MediumContainerMachine";
 
   @ParametersAreNonnullByDefault
@@ -187,6 +190,68 @@ public class GenericMachine extends AContainer implements NotHopperable, RecipeD
     return this.timeProcess;
   }
 
+  /**
+   * Compressed machines use the speed of their original machine.
+   */
+  public GenericMachine setSpeedId(@Nonnull String speedId) {
+    this.speedId = speedId;
+    return this;
+  }
+
+  @Nonnull
+  public String getSpeedId() {
+    return speedId != null ? speedId : getId();
+  }
+
+  // no @Override: this method only exists in the Slimefun fork with machine-speed.yml,
+  // the machines are registered with SpeedHook instead of being listed as an AContainer
+  public boolean hasSpeedMultiplier() {
+    return false;
+  }
+
+  @Override
+  public void postRegister() {
+    super.postRegister();
+    if (speedId == null) {
+      SpeedHook.register(getId());
+    }
+  }
+
+  /**
+   * The energy per tick without the speed of machine-speed.yml.
+   */
+  public int getBaseEnergyConsumption() {
+    return super.getEnergyConsumption();
+  }
+
+  /**
+   * Scales the energy per tick so the energy of a whole operation stays the same when the machine is faster.
+   */
+  public int scaleEnergy(int energy) {
+    return SpeedHook.scaleEnergy(getSpeedId(), energy, getCapacity());
+  }
+
+  /**
+   * The duration in ticks of an operation after the speed of machine-speed.yml.
+   */
+  protected int speedTicks(int baseTicks) {
+    return SpeedHook.ticks(getSpeedId(), baseTicks);
+  }
+
+  /**
+   * A recipe with the time of this machine and the speed of machine-speed.yml.
+   */
+  protected MachineRecipe timedRecipe(@Nonnull ItemStack[] input, @Nonnull ItemStack[] output) {
+    MachineRecipe recipe = new MachineRecipe(getTimeProcess(), input, output);
+    recipe.setTicks(speedTicks(recipe.getTicks()));
+    return recipe;
+  }
+
+  @Override
+  public int getEnergyConsumption() {
+    return scaleEnergy(getBaseEnergyConsumption());
+  }
+
   @Nonnull
   private Comparator<Integer> compareSlots(@Nonnull DirtyChestMenu menu) {
     return Comparator.comparingInt(slot -> menu.getItemInSlot(slot).getAmount());
@@ -304,7 +369,7 @@ public class GenericMachine extends AContainer implements NotHopperable, RecipeD
   protected MachineRecipe findNextRecipe(BlockMenu inv) {
     for (AbstractItemRecipe recipe : machineRecipes) {
       if (matchingRecipe(recipe.getInputNotNull(), inv)) {
-        return new MachineRecipe(getTimeProcess(), recipe.getInputNotNull(), recipe.getOutputNotNull());
+        return timedRecipe(recipe.getInputNotNull(), recipe.getOutputNotNull());
       }
     }
     return null;

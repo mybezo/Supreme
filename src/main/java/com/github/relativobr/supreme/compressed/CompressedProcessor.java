@@ -42,6 +42,14 @@ public final class CompressedProcessor {
 
     int getSpeed();
 
+    /**
+     * Scales the energy per tick for the speed of machine-speed.yml (the total energy of an operation stays
+     * the same). Hosts which do not support it return the energy as it is.
+     */
+    default int scaleEnergy(int energy) {
+      return energy;
+    }
+
     void showNoEnergy(@Nonnull BlockMenu inv, @Nonnull ItemStack display);
 
     void showOutputFull(@Nonnull BlockMenu inv);
@@ -100,7 +108,7 @@ public final class CompressedProcessor {
 
     if (operation.finishedResults == null) {
       // the units are at most the multiplier, energyPerUnit * multiplier is checked to fit in an int
-      int energy = energyPerUnit * operation.units;
+      int energy = host.scaleEnergy(energyPerUnit * operation.units);
       Location l = b.getLocation();
       if (host.getCharge(l) < energy) {
         host.showNoEnergy(inv, operation.display);

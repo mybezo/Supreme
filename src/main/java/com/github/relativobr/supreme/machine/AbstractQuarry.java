@@ -5,6 +5,7 @@ import static com.github.relativobr.supreme.Supreme.getSupremeOptions;
 import com.github.relativobr.supreme.generic.recipe.InventoryRecipe;
 import com.github.relativobr.supreme.util.SupremeQuarryOutput;
 import com.github.relativobr.supreme.util.ItemUtil;
+import com.github.relativobr.supreme.util.SpeedHook;
 import com.github.relativobr.supreme.util.UtilEnergy;
 import com.github.relativobr.supreme.util.UtilMachine;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
@@ -80,6 +81,12 @@ public class AbstractQuarry extends SlimefunItem implements EnergyNetComponent {
   }
 
   @Override
+  public void postRegister() {
+    super.postRegister();
+    SpeedHook.register(getId());
+  }
+
+  @Override
   public void preRegister() {
     addItemHandler(new BlockTicker() {
       @Override
@@ -100,7 +107,7 @@ public class AbstractQuarry extends SlimefunItem implements EnergyNetComponent {
     // The delay is not same as minecraft tick,
     // but it's based on 'custom-ticker-delay' config.
     int delay = tickDelayThreshold.getOrDefault(location, 0);
-    if (delay < getProductionDelay()) {
+    if (delay < SpeedHook.ticks(getId(), getProductionDelay())) {
       tickDelayThreshold.put(location, delay + 1);
       return;
     }

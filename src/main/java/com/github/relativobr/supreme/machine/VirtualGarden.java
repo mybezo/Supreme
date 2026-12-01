@@ -197,7 +197,7 @@ public class VirtualGarden extends SimpleItemWithLargeContainerMachine {
       MachineRecipe next = findNextRecipe(inv);
       if (next != null) {
         // the time of this machine (machine-time in config.yml), not the shared time of the recipe
-        MachineRecipe timed = new MachineRecipe(getTimeProcess(), next.getInput(), next.getOutput());
+        MachineRecipe timed = timedRecipe(next.getInput(), next.getOutput());
         processing.put(b, timed);
         progress.put(b, timed.getTicks());
       } else {

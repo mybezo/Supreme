@@ -159,7 +159,7 @@ public class MobTechCollector extends SimpleItemWithLargeContainerMachine {
           if (this.isAnimalNearby(invBlock, produce::test)) {
             inv.consumeItem(slot, 1);
             // the time of this machine (machine-time in config.yml)
-            return new MachineRecipe(getTimeProcess(), produce.getInput(), produce.getOutput());
+            return timedRecipe(produce.getInput(), produce.getOutput());
           }
         }
       }
