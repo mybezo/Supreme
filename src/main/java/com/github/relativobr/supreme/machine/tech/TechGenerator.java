@@ -243,7 +243,7 @@ public class TechGenerator extends SimpleItemContainerMachine implements Radioac
         invalidStatus(inv, validRecipeItem.getType(), " ");
 
         processing.put(b, validRecipeItem);
-        progressTime.put(b, (getTimeProcess() * 2));
+        progressTime.put(b, speedTicks(getTimeProcess() * 2));
 
       } else {
 
@@ -313,7 +313,7 @@ public class TechGenerator extends SimpleItemContainerMachine implements Radioac
   }
 
   public int getProgressTime(Block b) {
-    return progressTime.get(b) != null ? progressTime.get(b) : (getTimeProcess() * 2);
+    return progressTime.get(b) != null ? progressTime.get(b) : speedTicks(getTimeProcess() * 2);
   }
 
   private void processTicks(Block b, BlockMenu inv, ItemStack result) {
@@ -329,7 +329,7 @@ public class TechGenerator extends SimpleItemContainerMachine implements Radioac
         }
         progressTime.put(b, time);
 
-        int ticksTotal = getTimeProcess() * 2;
+        int ticksTotal = speedTicks(getTimeProcess() * 2);
 
         for (int i : InventoryRecipe.TECH_GENERATOR_PROGRESS_BAR_SLOT) {
           ChestMenuUtils.updateProgressbar(inv, i, Math.round(ticksLeft / this.getSpeed()),

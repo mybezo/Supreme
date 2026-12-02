@@ -181,7 +181,7 @@ public class TechRobotic extends SimpleItemContainerMachine implements Radioacti
         invalidProgressBar(inv, itemOutput.getType(), " ");
 
         processing.put(b, itemOutput);
-        progressTime.put(b, (getTimeProcess() * 2));
+        progressTime.put(b, speedTicks(getTimeProcess() * 2));
 
       } else {
 
@@ -210,11 +210,11 @@ public class TechRobotic extends SimpleItemContainerMachine implements Radioacti
   }
 
   public int getProgressTime(Block b) {
-    return progressTime.get(b) != null ? progressTime.get(b) : (getTimeProcess() * 2);
+    return progressTime.get(b) != null ? progressTime.get(b) : speedTicks(getTimeProcess() * 2);
   }
 
   private void processTicks(Block b, BlockMenu inv, ItemStack result) {
-    int ticksTotal = getTimeProcess() * 2;
+    int ticksTotal = speedTicks(getTimeProcess() * 2);
     int ticksLeft = this.getProgressTime(b);
     if (ticksLeft > 0) {
 
