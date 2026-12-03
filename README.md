@@ -50,7 +50,7 @@ Magic, Rare, Epic, Legendary and **Supreme** tiers.
 |---|---|
 | **Server** | Spigot or Paper **1.21+** (spears need **1.21.11+**) |
 | **Java** | 21 or newer |
-| **Slimefun** | Latest [Slimefun Dev build](https://blob.build/project/Slimefun4/Dev) |
+| **Slimefun** | The [mybezo Slimefun edition](https://github.com/mybezo/Slimefun4-Gugu) ([latest build](https://github.com/mybezo/Slimefun4-Gugu/releases/tag/exp)). The machine speed below needs it, the rest works on other recent Slimefun builds |
 
 > [!IMPORTANT]
 > Version 2.0.0 no longer supports Minecraft 1.17–1.20.4. Stay on an older Supreme build for those versions.
@@ -62,6 +62,18 @@ Magic, Rare, Epic, Legendary and **Supreme** tiers.
 2. Put it in your server's `plugins/` folder next to Slimefun.
 3. Start the server. `plugins/Supreme/config.yml` and the language files are generated on first start.
 4. Optional: set `options.lang` in `config.yml` to `en-US`, `pt-BR` or `zh-CN`.
+
+## Machine speed
+
+The speed of the machines is set by the [mybezo Slimefun edition](https://github.com/mybezo/Slimefun4-Gugu), not by Supreme: edit `plugins/Slimefun/machine-speed.yml` or use
+`/sf tick speed <machine id> <multiplier>` (`1` = default, `2` = twice as fast). It applies to the Foundry, the forges,
+the Magic Altar, the Electric Core, Magical and Gear Fabricators, the Electric Crafter, Tech Robotic, Tech Generator and
+Tech Mutation, the Mob Collector, MobTech Collector, Virtual Garden and Virtual Aquarium, and the quarries (the delay
+between two productions). The `machine-time` section of `config.yml` stays the base time, the speed is applied on top of it.
+
+The energy per tick follows the speed, so the energy per product stays the same, and compressed machines use the speed
+of their original machine. The items are never changed. On a Slimefun without this feature the machines run at their
+normal speed.
 
 ## What's new in 2.0.0
 
