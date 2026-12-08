@@ -27,7 +27,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Supreme
-          path: target/Supreme.jar
+          path: target/SF_Supreme.jar
 
       - name: Upload to Blob Builds
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.BLOB_BUILDS_API_TOKEN != ''
@@ -35,5 +35,5 @@ jobs:
         with:
           project: Supreme
           apiToken: ${{ env.BLOB_BUILDS_API_TOKEN }}
-          file: ./target/Supreme.jar
+          file: ./target/SF_Supreme.jar
           releaseNotes: ${{ github.event.head_commit.message }}
