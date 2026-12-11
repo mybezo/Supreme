@@ -46,7 +46,7 @@ public class AbstractTools extends SlimefunItem implements NotPlaceable {
         ToolsBasic.AURUM_SHOVEL, ToolsBasic.ADAMANTIUM_SHOVEL);
 
     // add Enchant
-    EnchantsAndEffectsUtil.addGearThorniumEnchants(ToolsThornium.THORNIUM_AXE, ToolsThornium.THORNIUM_AXE_MAGIC,
+    EnchantsAndEffectsUtil.addGearThorniumEnchants(soulbound, ToolsThornium.THORNIUM_AXE, ToolsThornium.THORNIUM_AXE_MAGIC,
         ToolsThornium.THORNIUM_AXE_RARE, ToolsThornium.THORNIUM_AXE_EPIC, ToolsThornium.THORNIUM_AXE_LEGENDARY,
         ToolsThornium.THORNIUM_AXE_SUPREME, ToolsThornium.THORNIUM_PICKAXE, ToolsThornium.THORNIUM_PICKAXE_MAGIC,
         ToolsThornium.THORNIUM_PICKAXE_RARE, ToolsThornium.THORNIUM_PICKAXE_EPIC,
@@ -134,7 +134,7 @@ public class AbstractTools extends SlimefunItem implements NotPlaceable {
     // fishing rod set
     EnchantsAndEffectsUtil.addGearBasicEnchants(soulbound, ToolsBasic.TITANIUM_FISHING_ROD, ToolsBasic.AURUM_FISHING_ROD,
         ToolsBasic.ADAMANTIUM_FISHING_ROD);
-    EnchantsAndEffectsUtil.addGearThorniumEnchants(ToolsThornium.THORNIUM_FISHING_ROD,
+    EnchantsAndEffectsUtil.addGearThorniumEnchants(soulbound, ToolsThornium.THORNIUM_FISHING_ROD,
         ToolsThornium.THORNIUM_FISHING_ROD_MAGIC, ToolsThornium.THORNIUM_FISHING_ROD_RARE,
         ToolsThornium.THORNIUM_FISHING_ROD_EPIC, ToolsThornium.THORNIUM_FISHING_ROD_LEGENDARY,
         ToolsThornium.THORNIUM_FISHING_ROD_SUPREME);

@@ -43,7 +43,7 @@ public class AbstractWeapons extends SlimefunItem implements NotPlaceable {
     EnchantsAndEffectsUtil.addGearBasicEnchants(soulbound, WeaponsBasic.TITANIUM_SWORD, WeaponsBasic.AURUM_SWORD, WeaponsBasic.ADAMANTIUM_SWORD);
 
     // add Enchant
-    EnchantsAndEffectsUtil.addGearThorniumEnchants(WeaponsThornium.THORNIUM_BOW, WeaponsThornium.THORNIUM_BOW_MAGIC,
+    EnchantsAndEffectsUtil.addGearThorniumEnchants(soulbound, WeaponsThornium.THORNIUM_BOW, WeaponsThornium.THORNIUM_BOW_MAGIC,
         WeaponsThornium.THORNIUM_BOW_RARE, WeaponsThornium.THORNIUM_BOW_EPIC, WeaponsThornium.THORNIUM_BOW_LEGENDARY,
         WeaponsThornium.THORNIUM_BOW_SUPREME, WeaponsThornium.THORNIUM_SWORD, WeaponsThornium.THORNIUM_SWORD_MAGIC,
         WeaponsThornium.THORNIUM_SWORD_RARE, WeaponsThornium.THORNIUM_SWORD_EPIC,
@@ -120,7 +120,7 @@ public class AbstractWeapons extends SlimefunItem implements NotPlaceable {
     // mace and trident sets
     EnchantsAndEffectsUtil.addGearBasicEnchants(soulbound, WeaponsBasic.TITANIUM_MACE, WeaponsBasic.AURUM_MACE,
         WeaponsBasic.ADAMANTIUM_MACE);
-    EnchantsAndEffectsUtil.addGearThorniumEnchants(WeaponsThornium.THORNIUM_MACE, WeaponsThornium.THORNIUM_MACE_MAGIC, WeaponsThornium.THORNIUM_MACE_RARE, WeaponsThornium.THORNIUM_MACE_EPIC, WeaponsThornium.THORNIUM_MACE_LEGENDARY, WeaponsThornium.THORNIUM_MACE_SUPREME);
+    EnchantsAndEffectsUtil.addGearThorniumEnchants(soulbound, WeaponsThornium.THORNIUM_MACE, WeaponsThornium.THORNIUM_MACE_MAGIC, WeaponsThornium.THORNIUM_MACE_RARE, WeaponsThornium.THORNIUM_MACE_EPIC, WeaponsThornium.THORNIUM_MACE_LEGENDARY, WeaponsThornium.THORNIUM_MACE_SUPREME);
     make(WeaponsBasic.TITANIUM_MACE, WeaponsBasic.RECIPE_TITANIUM_MACE).register(sup);
     make(WeaponsBasic.AURUM_MACE, WeaponsBasic.RECIPE_AURUM_MACE).register(sup);
     make(WeaponsBasic.ADAMANTIUM_MACE, WeaponsBasic.RECIPE_ADAMANTIUM_MACE).register(sup);
@@ -132,7 +132,7 @@ public class AbstractWeapons extends SlimefunItem implements NotPlaceable {
     make(WeaponsThornium.THORNIUM_MACE_SUPREME, ItemTier.getSupremeRecipe(WeaponsThornium.THORNIUM_MACE_LEGENDARY)).register(sup);
     EnchantsAndEffectsUtil.addGearBasicEnchants(soulbound, WeaponsBasic.TITANIUM_TRIDENT, WeaponsBasic.AURUM_TRIDENT,
         WeaponsBasic.ADAMANTIUM_TRIDENT);
-    EnchantsAndEffectsUtil.addGearThorniumEnchants(WeaponsThornium.THORNIUM_TRIDENT, WeaponsThornium.THORNIUM_TRIDENT_MAGIC, WeaponsThornium.THORNIUM_TRIDENT_RARE, WeaponsThornium.THORNIUM_TRIDENT_EPIC, WeaponsThornium.THORNIUM_TRIDENT_LEGENDARY, WeaponsThornium.THORNIUM_TRIDENT_SUPREME);
+    EnchantsAndEffectsUtil.addGearThorniumEnchants(soulbound, WeaponsThornium.THORNIUM_TRIDENT, WeaponsThornium.THORNIUM_TRIDENT_MAGIC, WeaponsThornium.THORNIUM_TRIDENT_RARE, WeaponsThornium.THORNIUM_TRIDENT_EPIC, WeaponsThornium.THORNIUM_TRIDENT_LEGENDARY, WeaponsThornium.THORNIUM_TRIDENT_SUPREME);
     make(WeaponsBasic.TITANIUM_TRIDENT, WeaponsBasic.RECIPE_TITANIUM_TRIDENT).register(sup);
     make(WeaponsBasic.AURUM_TRIDENT, WeaponsBasic.RECIPE_AURUM_TRIDENT).register(sup);
     make(WeaponsBasic.ADAMANTIUM_TRIDENT, WeaponsBasic.RECIPE_ADAMANTIUM_TRIDENT).register(sup);
@@ -154,7 +154,7 @@ public class AbstractWeapons extends SlimefunItem implements NotPlaceable {
   private static void setupSpears(Supreme sup) {
     EnchantsAndEffectsUtil.addGearBasicEnchants(soulbound, WeaponsSpear.TITANIUM_SPEAR, WeaponsSpear.AURUM_SPEAR,
         WeaponsSpear.ADAMANTIUM_SPEAR);
-    EnchantsAndEffectsUtil.addGearThorniumEnchants(WeaponsSpear.THORNIUM_SPEAR, WeaponsSpear.THORNIUM_SPEAR_MAGIC,
+    EnchantsAndEffectsUtil.addGearThorniumEnchants(soulbound, WeaponsSpear.THORNIUM_SPEAR, WeaponsSpear.THORNIUM_SPEAR_MAGIC,
         WeaponsSpear.THORNIUM_SPEAR_RARE, WeaponsSpear.THORNIUM_SPEAR_EPIC, WeaponsSpear.THORNIUM_SPEAR_LEGENDARY,
         WeaponsSpear.THORNIUM_SPEAR_SUPREME);
 
