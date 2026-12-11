@@ -239,6 +239,16 @@ quarry-custom-output:
       chance: 20
       is-slimefun: false
 # -------------------------------
+# supreme-soulbound
+# -------------------------------
+# true = the item is kept on death (Soulbound), false = it drops like a normal item.
+# Applies to items made after a restart.
+# -------------------------------
+supreme-soulbound:
+  armor: true
+  weapons: true
+  tools: true
+# -------------------------------
 # supreme-enchant
 # -------------------------------
 # unbreakable: true = Item does not break

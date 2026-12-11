@@ -18,7 +18,7 @@ import static com.github.relativobr.supreme.util.CompatibilySupremeLegacy.getNew
 
 public class EnchantsAndEffectsUtil {
 
-    public static void addGearThorniumEnchants(@Nonnull SlimefunItemStack... items) {
+    public static void addGearThorniumEnchants(boolean soulbound, @Nonnull SlimefunItemStack... items) {
 
         ConfigurationSection typeSection = Supreme.inst().getConfig().getConfigurationSection("supreme-enchant");
 
@@ -41,7 +41,9 @@ public class EnchantsAndEffectsUtil {
                 lore.add("");
             }
 
-            lore.add(ChatColor.AQUA + "Soulbound");
+            if (soulbound) {
+                lore.add(ChatColor.AQUA + "Soulbound");
+            }
 
             // find path
             String itemPath = getNewIdSupremeLegacy(item.getItemId()).toLowerCase();
@@ -68,7 +70,7 @@ public class EnchantsAndEffectsUtil {
         }
     }
 
-    public static void addGearBasicEnchants(@Nonnull SlimefunItemStack... items) {
+    public static void addGearBasicEnchants(boolean soulbound, @Nonnull SlimefunItemStack... items) {
         ConfigurationSection typeSection = Supreme.inst().getConfig().getConfigurationSection("supreme-enchant");
 
         if (typeSection == null) {
@@ -90,7 +92,9 @@ public class EnchantsAndEffectsUtil {
                 lore.add("");
             }
 
-            lore.add(ChatColor.AQUA + "Soulbound");
+            if (soulbound) {
+                lore.add(ChatColor.AQUA + "Soulbound");
+            }
 
             // find path
             String itemPath = getNewIdSupremeLegacy(item.getItemId()).toLowerCase();
